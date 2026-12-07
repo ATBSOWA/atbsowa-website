@@ -1,7 +1,6 @@
 import AdminShell from '@/components/AdminShell';
 import { requireAdmin } from '@/lib/admin';
 import { dataClient } from '@/lib/supabase/data';
-import { commitImport, previewImport } from '@/app/admin/actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,7 +39,7 @@ export default async function ImportPage({
 
       <div className="panel">
         <h2>Upload</h2>
-        <form action={previewImport} encType="multipart/form-data" className="row" style={{ gap: 14 }}>
+        <form action="/admin/import/preview" method="post" encType="multipart/form-data" className="row" style={{ gap: 14 }}>
           <input className="in" type="file" name="workbook" accept=".xlsm,.xlsx,.csv" required style={{ maxWidth: 460 }} />
           <button className="btn-sm primary" type="submit">
             Preview import
@@ -116,7 +115,7 @@ export default async function ImportPage({
           )}
 
           {run.status === 'preview' && (
-            <form action={commitImport} style={{ marginTop: 18 }}>
+            <form action="/admin/import/commit" method="post" style={{ marginTop: 18 }}>
               <input type="hidden" name="id" value={run.id} />
               <button className="btn-sm primary" type="submit">
                 Commit this import

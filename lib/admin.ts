@@ -15,6 +15,17 @@ export async function currentUser() {
   return data.user ?? null;
 }
 
+// Same lookup, but returns null instead of redirecting, for route handlers.
+export async function getAdminRow(email: string): Promise<AdminUser | null> {
+  const db = dataClient();
+  const { data } = await db
+    .from('admin_users')
+    .select('email,role,can_edit_workbook')
+    .eq('email', email.toLowerCase())
+    .maybeSingle();
+  return (data as AdminUser) ?? null;
+}
+
 // Every admin page calls this. No session, no admin row, no access.
 export async function requireAdmin(): Promise<AdminUser> {
   const user = await currentUser();
