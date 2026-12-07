@@ -1,4 +1,5 @@
 import { dataClient } from '@/lib/supabase/data';
+import TenPinChat from '@/components/TenPinChat';
 
 export const dynamic = 'force-dynamic';
 
@@ -427,6 +428,7 @@ export default async function Home() {
           </div>
         </div>
       </footer>
+      <TenPinChat />
     </>
   );
 }
