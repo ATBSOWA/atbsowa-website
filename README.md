@@ -49,3 +49,31 @@ verify, then production. No ad-hoc edits to production tables.
 
 Vercel deploys from this repo. Preview and staging use Stripe test keys; only the
 production environment holds live keys, with its own webhook signing secret.
+
+## The site (Design 2, "Modern Athletic")
+
+Next.js 14 App Router, TypeScript, plain CSS (the approved design tokens), Supabase for data and auth.
+
+    npm install
+    cp .env.example .env.local   # then fill in the Supabase values
+    npm run dev                  # http://localhost:3000
+
+Public pages:
+
+- `/` the 2027 season: hero, next round, full calendar, venues, committee, state teams, contact
+
+Admin (committee only, separate from member accounts):
+
+- `/admin/login` email and password
+- `/admin` dashboard
+- `/admin/members` register, search, add, edit, delete
+- `/admin/tournaments` season list and status
+- `/admin/import` upload the committee workbook, preview the diff, then commit
+- `/admin/users` admin accounts and password reset emails
+- `/admin/audit` every admin action
+
+Environment variables live in Vercel per environment. Never commit them. `SUPABASE_SERVICE_ROLE_KEY` is server only.
+
+Schema lives in `supabase/migrations/0001_init.sql`. Every table has RLS enabled with no policies, so only the
+service role reaches the data. The workbook mapping and calculation rules are in `docs/workbook-data-model.md`
+(branch `docs/workbook-data-model`).
