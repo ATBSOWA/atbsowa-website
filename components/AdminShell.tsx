@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { signOut } from '@/app/admin/actions';
 
+const LOGO = (process.env.NEXT_PUBLIC_ASSET_BASE || '') + '/atbsowa-logo.png';
+
 export default function AdminShell({
   email,
   role,
@@ -14,8 +16,11 @@ export default function AdminShell({
     <div className="adm">
       <div className="adm-bar">
         <div className="wrap">
+          <Link href="/admin" className="adm-logo" aria-label="ATBSOWA admin">
+            <img src={LOGO} alt="ATBSOWA" />
+          </Link>
           <div className="brand">
-            ATBSOWA <span>admin</span>
+            <span>admin</span>
           </div>
           <nav>
             <Link href="/admin">Dashboard</Link>

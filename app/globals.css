@@ -94,11 +94,12 @@ header.site{background:#fff;border-bottom:1px solid var(--line)}
 .cstrip .who span{color:var(--muted)}
 .teams{padding:88px 0 88px;background:#F6F8FA}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.tcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 30px}
+.tcard{background:#fff;border:2px solid var(--blue);border-radius:18px;padding:28px 30px}
 .tcard.wide{grid-column:1 / -1}
+/* an odd last card keeps the same size and format, just centred */
+.tgrid>.tcard:last-child:nth-child(odd){grid-column:1 / -1;width:100%;max-width:calc(50% - 9px);margin:0 auto}
 .tcard .tl{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
 .plist{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
-.tcard.wide .plist{grid-template-columns:repeat(3,1fr)}
 .pl{display:flex;align-items:center;gap:8px;font-size:15.5px}
 .pl .cap{font-size:9.5px;font-weight:800;letter-spacing:.08em;background:var(--yellow);color:#3A2E00;padding:2px 6px;border-radius:5px}
 .pl .dft{font-size:10.5px;color:var(--muted);letter-spacing:.04em}
@@ -123,7 +124,9 @@ footer.site a{text-decoration:none}
 .adm{min-height:100vh;background:#F4F7FA}
 .adm-bar{background:var(--deep);color:#fff;padding:0}
 .adm-bar .wrap{display:flex;align-items:center;gap:28px;height:72px}
-.adm-bar .brand{font-family:Archivo;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.adm-bar .brand{font-family:Archivo;font-weight:800;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.adm-logo{background:#fff;border-radius:10px;padding:5px 10px;display:flex;align-items:center;height:40px}
+.adm-logo img{height:26px;width:auto;display:block}
 .adm-bar .brand span{color:var(--yellow)}
 .adm-bar nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
 .adm-bar nav a{color:#C9D8E6;text-decoration:none;font-size:14px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
