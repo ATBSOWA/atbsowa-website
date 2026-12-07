@@ -181,3 +181,27 @@ label.fl{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-
   .vrow{grid-template-columns:1fr;gap:8px}
   .vrow .ph{text-align:left}
 }
+
+/* ---------- TenPin help bot ---------- */
+.tp-fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--blue);border-radius:999px;padding:8px 16px 8px 8px;box-shadow:0 10px 26px rgba(0,43,85,.22);cursor:pointer;font-family:Inter,system-ui,sans-serif}
+.tp-fab.on{padding:0;width:52px;height:52px;justify-content:center;background:var(--deep);border-color:var(--deep)}
+.tp-fab .tp-x{color:#fff;font-size:26px;line-height:1}
+.tp-fab-label{font-size:14px;font-weight:700;color:var(--blue)}
+.tp-panel{position:fixed;right:22px;bottom:88px;z-index:61;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,43,85,.28);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.tp-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--deep);color:#fff}
+.tp-head b{display:block;font-family:Archivo;font-size:16px;line-height:1.2}
+.tp-head span{font-size:12px;color:#A7BDD3}
+.tp-body{flex:1;overflow-y:auto;padding:16px;background:#F6F9FC;display:flex;flex-direction:column;gap:12px}
+.tp-msg{display:flex;gap:8px;align-items:flex-start}
+.tp-msg.you{justify-content:flex-end}
+.tp-bubble{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;font-size:14px;line-height:1.5;color:var(--ink);white-space:pre-line;max-width:84%}
+.tp-msg.you .tp-bubble{background:var(--blue);border-color:var(--blue);color:#fff}
+.tp-typing{color:var(--muted);font-style:italic}
+.tp-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.tp-chips button{white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--blue);background:#EDF3F9;border:1px solid #CFE0EF;border-radius:999px;padding:7px 12px;cursor:pointer}
+.tp-chips button:disabled{opacity:.5;cursor:default}
+.tp-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.tp-form input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit}
+.tp-form button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:700;font-size:14px;cursor:pointer}
+.tp-form button:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){.tp-fab-label{display:none}.tp-fab{padding:8px}.tp-panel{right:12px;left:12px;width:auto;bottom:84px}}
