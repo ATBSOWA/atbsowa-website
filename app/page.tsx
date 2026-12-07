@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 
 const ASSET = process.env.NEXT_PUBLIC_ASSET_BASE || '';
 const LOGO = ASSET + '/atbsowa-logo.png';
-const HERO = ASSET + '/group.png';
+const HERO = ASSET + '/team-2026.jpg';
 const SECRETARY = 'wasecretary.atbso@gmail.com';
 
 function monthShort(iso: string) {
@@ -99,7 +99,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="right">
-          <img src={HERO} alt="ATBSOWA members at a bowling centre" />
+          <img src={HERO} alt="ATBSOWA members at a tournament" />
           {next && (
             <div className="badge">
               <div className="n">{longDate(next.held_on).replace(/^\w+, /, '').replace(/ \d{4}$/, '')}</div>
