@@ -329,7 +329,7 @@ export default async function Home() {
             <div className="tgrid">
               {teamNames.map((team) => {
                 const players = (teams ?? []).filter((t: any) => t.team === team);
-                const wide = players.length > 6 || team === 'Classic';
+                const wide = players.length > 6;
                 const mrep = players[0]?.masters_rep;
                 return (
                   <div className={'tcard' + (wide ? ' wide' : '')} key={team}>
